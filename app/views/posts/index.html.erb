@@ -1,0 +1,24 @@
+<h1>Posts</h1>
+
+<% if user_signed_in? %>
+    <div>
+        <%= link_to 'Crear Post', new_post_path %>
+        <%= link_to "Logout", destroy_user_session_path, method: :delete, data: { turbo_method: :delete } %>
+    </div>
+<% else %>
+    <div>
+        <%= link_to 'Login', new_user_session_path %>
+        <%= link_to 'Sign Up', new_user_registration_path %>
+    </div>
+<% end %>
+
+<ul>
+  <% @posts.each do |post| %>
+    <li>
+      <%= post.content %>
+      <% if user_signed_in? %>
+        — <em>by <%= post.user.username || post.user.email %></em>
+      <% end %>
+    </li>
+  <% end %>
+</ul>
